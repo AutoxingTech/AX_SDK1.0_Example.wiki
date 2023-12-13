@@ -93,7 +93,7 @@ if (successed) {
 
 SDK 初始化完成后才可以正常使用。以下为 SDK 私有化代码示例：
 
-```typescript=1
+```typescript
 import { AXRobot, AppMode } from "@autoxing/robot-js-sdk";
 
 // 创建 AXRobot 私有化实例
@@ -210,7 +210,7 @@ if (successed) {
 
 ##### 示例
 
-```typescript=1
+```typescript
 ...
 axRobot.destroy();
 ...
@@ -236,7 +236,7 @@ axRobot.destroy();
 
 ##### 示例
 
-```typescript=1
+```typescript
 // 初始化机器人操作实例
 ...
 try {
@@ -267,7 +267,7 @@ SDK 版本号字符串
 
 ##### 示例
 
-```typescript=1
+```typescript
 const version = axRobot.getVersion();
 console.log(version);
 ```
@@ -293,7 +293,7 @@ console.log(version);
 
 ##### 示例
 
-```typescript=1
+```typescript
 ...
 succcess := await axRobot.setLanguage(1);
 if (success) {
@@ -326,7 +326,7 @@ if (success) {
 
 #### 示例
 
-```typescript=1
+```typescript
 ...
 const map = await axRobot.createMap("map", "#eeeeee");
 ...
@@ -352,7 +352,7 @@ const map = await axRobot.createMap("map", "#eeeeee");
 
 ##### 示例
 
-```typescript=1
+```typescript
 ...
 const success = await axRobot.resetMap("<areaId>");
 ...
@@ -408,7 +408,7 @@ const success = await resetPose({
 
 #### 示例
 
-```typescript=1
+```typescript
 ...
 const success = await axRobot.updateMap();
 ...
@@ -452,7 +452,7 @@ const list = axRobot.getPlaceList();
 
 #### 示例
 
-```typescript=1
+```typescript
 ...
 const result = await getPoiList({
   robotId: "<robotId>"
@@ -489,7 +489,7 @@ result.list.forEach(poi => {
 
 #### 示例
 
-```typescript=1
+```typescript
 ...
 const charges = await axRobot.getRobotOwnCharges();
 
@@ -544,7 +544,7 @@ charges.list.forEach(chargingPile => {
 
 #### 示例
 
-```typescript=1
+```typescript
 ...
 const result = await getEffectiveAreaList();
 // todo someting
@@ -601,7 +601,7 @@ data.list.forEach(area => {
 
 #### 示例
 
-```typescript=1
+```typescript
 ...
 const businessId = await axRobot.getBusinessId();
 ...
@@ -624,7 +624,7 @@ const businessId = await axRobot.getBusinessId();
 
 #### 示例
 
-```typescript=1
+```typescript
 ...
 const mapData = await axRobot.getAreaPic("<areaId>");
 ...
@@ -672,7 +672,7 @@ axRobot.setEnableTrack(true);
 
 ##### 示例
 
-```typescript=1
+```typescript
 ...
 axRobot.beginControl();
 ...
@@ -693,7 +693,7 @@ axRobot.beginControl();
 
 ##### 示例
 
-```typescript=1
+```typescript
 ...
 axRobot.endControl();
 ...
@@ -740,7 +740,7 @@ axRobot.motionFor(MotionType.Forward);
 
 ##### 示例
 
-```typescript=1
+```typescript
 ...
 axRobot.motionControl(0.1, 0.2);
 ...
@@ -762,7 +762,7 @@ axRobot.motionControl(0.1, 0.2);
 
 ##### 示例
 
-```typescript=1
+```typescript
 ...
 axRobot.setEmergency(EmergencyType.Start); // 进入急停状态
 ...
@@ -787,7 +787,7 @@ axRobot.setEmergency(EmergencyType.Stop); // 结束急停状态
 
 ##### 示例
 
-```typescript=1
+```typescript
 ...
 axRobot.moveTo({
   x: 0,
@@ -844,7 +844,7 @@ axRobot.goHome({
 
 ##### 示例
 
-```typescript=1
+```typescript
 ...
 axRobot.subscribeRealState({
   onStateChanged: state => {
@@ -887,7 +887,7 @@ axRobot.subscribeRealState({
 
 ##### 示例
 
-```typescript=1
+```typescript
 ...
 const state = await axRobot.getState();
 console.log(state.isManualMode); // 是否推动模式
@@ -932,7 +932,7 @@ console.log(state.timestamp); // 机器人状态的时间戳
 
 ##### 示例
 
-```typescript=1
+```typescript
 ...
 const success = await axRobot.setSpeed(0.5);
 ...
@@ -959,7 +959,7 @@ const success = await axRobot.setSpeed(0.5);
 
 ##### 示例
 
-```typescript=1
+```typescript
 ...
 const success = await axRobot.setVolume(50, 1);
 ...
@@ -985,7 +985,7 @@ const success = await axRobot.setVolume(50, 1);
 
 ##### 示例
 
-```typescript=1
+```typescript
 ...
 const success = await axRobot.stopPlayAudio(1);
 ...
@@ -1011,7 +1011,7 @@ const success = await axRobot.stopPlayAudio(1);
 
 ##### 示例
 
-```typescript=1
+```typescript
 ...
 let playAudio = {
     mode: 1,
@@ -1044,7 +1044,7 @@ const success = await axRobot.setPlayAudio(playAudio);
 
 ##### 示例
 
-```typescript=1
+```typescript
 ...
 const success = await axRobot.removeWheelOverload();
 ...
@@ -1065,7 +1065,7 @@ const success = await axRobot.removeWheelOverload();
 
 ##### 示例
 
-```typescript=1
+```typescript
 ...
 const robotId = axRobot.getRobotId();
 ...
@@ -1089,7 +1089,7 @@ const robotId = axRobot.getRobotId();
 
 ##### 示例
 
-```typescript=1
+```typescript
 ...
 const success = await axRobot.restartRobot();
 ...
@@ -1113,7 +1113,7 @@ const success = await axRobot.restartRobot();
 
 ##### 示例
 
-```typescript=1
+```typescript
 ...
 const success = await axRobot.setGlobalPosition();
 ...
@@ -1139,7 +1139,7 @@ const success = await axRobot.setGlobalPosition();
 
 ##### 示例
 
-```typescript=1
+```typescript
 ...
 let serverInfo = {
     ip: "http://127.0.0.1:8080/",
@@ -1171,7 +1171,7 @@ const success = await axRobot.setServerInfos(serverInfo);
 
 ##### 示例
 
-```typescript=1
+```typescript
 ...
 const success = await axRobot.setWifi("test-wifi", "123456");
 ...
@@ -1197,7 +1197,7 @@ const success = await axRobot.setWifi("test-wifi", "123456");
 
 #### ## 示例
 
-```typescript=1
+```typescript
 ...
 const success = await axRobot.setRouteMode(0);
 ...
@@ -1218,7 +1218,7 @@ const success = await axRobot.setRouteMode(0);
 
 ##### 示例
 
-```typescript=1
+```typescript
 const mode = await axRobot.getRouteMode();
 console.log(mode); 
 ```
@@ -1567,7 +1567,7 @@ const success = await axRobot.cancelTask();
 
 ##### 示例
 
-```typescript=1
+```typescript
 ...
 const success = await resumeTask();
 ...
@@ -1684,7 +1684,7 @@ const success = await axRobot.restartTask("<taskId>");
 
 ##### 示例
 
-```typescript=1
+```typescript
 ...
 let cruiseInfo = {
     id: 12,
@@ -1719,7 +1719,7 @@ const success = await axRobot.saveCruise(cruiseInfo);
 
 ##### 示例
 
-```typescript=1
+```typescript
 ...
 const result = await axRobot.getCruises(cruiseInfo);
 console.log(result.status)
@@ -1751,7 +1751,7 @@ console.log(cruise.sites)
 
 ##### 示例
 
-```typescript=1
+```typescript
 ...
 const success = await axRobot.deleteCruise(ids); 
 ...
@@ -1777,7 +1777,7 @@ const success = await axRobot.deleteCruise(ids);
 
 ##### 示例
 
-```typescript=1
+```typescript
 ...
 const success = await axRobot.syncCruiseCloud(businessId);
 ...
@@ -1801,7 +1801,7 @@ const success = await axRobot.syncCruiseCloud(businessId);
 
 ##### 示例
 
-```typescript=1
+```typescript
 ...
 const success = await axRobot.syncCruiseLocal();
 ...
@@ -1826,7 +1826,7 @@ const success = await axRobot.syncCruiseLocal();
 
 ##### 示例
 
-```typescript=1
+```typescript
 ...
 axMap.setAreaMap("<areaId>");
 ...
@@ -1848,7 +1848,7 @@ axMap.setAreaMap("<areaId>");
 
 ##### 示例
 
-```typescript=1
+```typescript
 ...
 axMap.setMapCenter([0, 0]);
 ...
@@ -1870,7 +1870,7 @@ axMap.setMapCenter([0, 0]);
 
 ##### 示例
 
-```typescript=1
+```typescript
 ...
 axMap.zoomTo(10);
 ...
@@ -1892,7 +1892,7 @@ axMap.zoomTo(10);
 
 ##### 示例
 
-```typescript=1
+```typescript
 ...
 axMap.fly([0, 0]);
 ...
@@ -1918,7 +1918,7 @@ axMap.fly([0, 0]);
 
 ##### 示例
 
-```typescript=1
+```typescript
 ...
 const pose = axMap.getCurrentPointPosition("<featureId>");
 
@@ -1942,7 +1942,7 @@ feature 信息；结构参考 [https://geojson.org/](https://geojson.org/)
 
 ##### 示例
 
-```typescript=1
+```typescript
 ...
 const feature = axMap.getFeature("<featureId>");
 ...
@@ -1962,7 +1962,7 @@ const feature = axMap.getFeature("<featureId>");
 
 ##### 示例
 
-```typescript=1
+```typescript
 ...
 const list = axMap.getPlaceList();
 ...
@@ -1984,7 +1984,7 @@ const list = axMap.getPlaceList();
 
 ##### 示例
 
-```typescript=1
+```typescript
 ...
 axMap.setClickMapCallback(val => {
   console.log(val.type); // 固定为 'LayerPoint'
@@ -2009,7 +2009,7 @@ axMap.setClickMapCallback(val => {
 
 ##### 示例
 
-```typescript=1
+```typescript
 ...
 axMap.setSelectedFeatures("<featureId>");
 ...
@@ -2157,7 +2157,7 @@ axMap.removeMarker(marker);
 
 ##### 示例
 
-```typescript=1
+```typescript
 ...
 axMap.clearAreaMap();
 ...
@@ -2177,7 +2177,7 @@ axMap.clearAreaMap();
 
 ##### 示例
 
-```typescript=1
+```typescript
 ...
 axMap.clearFeature();
 ...
@@ -2199,7 +2199,7 @@ axMap.clearFeature();
 
 ##### 示例
 
-```typescript=1
+```typescript
 ...
 axMap.deleteFeature("<featureId>");
 ...
@@ -2222,7 +2222,7 @@ axMap.deleteFeature("<featureId>");
 
 ##### 示例
 
-```typescript=1
+```typescript
 ...
 axMap.editPose([0, 0]);
 ...
@@ -2242,7 +2242,7 @@ axMap.editPose([0, 0]);
 
 ##### 示例
 
-```typescript=1
+```typescript
 ...
 const post = axMap.endEditPose();
 ...
@@ -2268,7 +2268,7 @@ const post = axMap.endEditPose();
 
 ##### 示例
 
-```typescript=1
+```typescript
 ...
 const newImg = await axMap.beautifyMapImg("<imgUrl>", {...}, {...}, {...});
 ...
@@ -2290,7 +2290,7 @@ const newImg = await axMap.beautifyMapImg("<imgUrl>", {...}, {...}, {...});
 
 ##### 示例
 
-```typescript=1
+```typescript
 ...
 const pixel = axMap.project([0, 0]);
 ...
@@ -2310,7 +2310,7 @@ const pixel = axMap.project([0, 0]);
 
 ##### 示例
 
-```typescript=1
+```typescript
 ...
 axMap.destroy();
 ...
@@ -2337,7 +2337,7 @@ axMap.destroy();
 
 ##### 示例
 
-```typescript=1
+```typescript
 ...
 const result = await axRobot.getStatisticsTotal(statisticsTotal);
 console.log(result)
@@ -2363,7 +2363,7 @@ console.log(result)
 
 ##### 示例
 
-```typescript=1
+```typescript
 ...
 const result = await axRobot.getSingleTaskStatistics(singleTaskStatistics);
 console.log(result)
@@ -2389,7 +2389,7 @@ console.log(result)
 
 ##### 示例
 
-```typescript=1
+```typescript
 ...
 const result = await axRobot.getTaskStatistics(taskStatistics);
 console.log(result)
