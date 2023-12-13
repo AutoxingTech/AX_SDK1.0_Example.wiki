@@ -167,18 +167,18 @@ axMap.setAreaMap("<areaId>");  // areaId 为地图区域标识
 
 ### 初始化
 
-#### `init() -> {Promise.<boolean>}`
+`init() -> {Promise.<boolean>}`
 
 初始化实例
 
-##### 返回值 `Promise.<boolean>`
+返回值 `Promise.<boolean>`
 
 初始化是否成功
 
 * `true` - 成功
 * `fales` - 失败
 
-##### 示例
+示例
 
 ```typescript
 import { AXRobot, AppMode } from "@autoxing/robot-js-sdk";
@@ -196,19 +196,19 @@ if (successed) {
 
 ### 释放
 
-#### `destroy() -> {void}`
+`destroy() -> {void}`
 
 销毁机器人操作实例
 
-##### 参数
+参数
 
 无
 
-##### 返回值
+返回值
 
 无
 
-##### 示例
+示例
 
 ```typescript
 ...
@@ -220,21 +220,21 @@ axRobot.destroy();
 
 ### 连接
 
-#### `connectRobot(req) -> {Promise}`
+`connectRobot(req) -> {Promise}`
 
 连接机器人
 
-##### 参数
+参数
 
 | 名称  | 数据类型   | 说明     |
 | ----- | ---------- | -------- |
 | `req` | ReqConnect | 连接参数 |
 
-##### 返回值 `Promise`
+返回值 `Promise`
 
 无
 
-##### 示例
+示例
 
 ```typescript
 // 初始化机器人操作实例
@@ -253,19 +253,19 @@ try {
 
 ### 获取 SDK 版本号
 
-#### `getVersion() -> {string}`
+`getVersion() -> {string}`
 
 获取 SDK 版本号
 
-##### 参数
+参数
 
 无
 
-##### 返回值  `string`
+返回值  `string`
 
 SDK 版本号字符串
 
-##### 示例
+示例
 
 ```typescript
 const version = axRobot.getVersion();
@@ -274,24 +274,24 @@ console.log(version);
 
 ### 设置语言
 
-#### `setLanguage(languge) -> {Promise.<boolean>}`
+`setLanguage(languge) -> {Promise.<boolean>}`
 
 设置语言
 
-##### 参数
+参数
 
 | 名称       | 类型   | 说明                                                       |
 | ---------- | ------ | ---------------------------------------------------------- |
 | `language` | number | 语言标识<br />1 - 简体中文<br />2 - 英文<br />3 - 繁体中文<br />4 - 日语<br />5 - 韩语 |
 
-##### 返回值 `Promise.<boolean>`
+返回值 `Promise.<boolean>`
 
 是否成功
 
 * `true` - 成功
 * `false` - 失败
 
-##### 示例
+示例
 
 ```typescript
 ...
@@ -308,11 +308,11 @@ if (success) {
 ## 地图与位置
 ### 创建地图
 
-#### `createMap(containerId, backgroundColor opt) -> {Promise.<AXMap>}`
+`createMap(containerId, backgroundColor opt) -> {Promise.<AXMap>}`
 
 创建地图
 
-#### 参数
+参数
 
 | 名称              | 数据类型 | 说明                        | 备注                                                                                           |
 | ----------------- | -------- | --------------------------- | ---------------------------------------------------------------------------------------------- |
@@ -320,11 +320,11 @@ if (success) {
 | `backgroundColor` | string   | 可选；地图背景色            |                                                                                                |
 | `glyphs`          | string   | 可选；地图字体库            | 1：在 web 端使用，可以使用 http、https 或者相对路径<br/>2：非 web 端，必须使用 http 或者 https |
 
-#### 返回值 `Promise.<AXMap>`
+返回值 `Promise.<AXMap>`
 
 地图实例
 
-#### 示例
+示例
 
 ```typescript
 ...
@@ -333,24 +333,24 @@ const map = await axRobot.createMap("map", "#eeeeee");
 ```
 ### 切换地图
 
-#### `resetMap(areaId) -> {Promise.<boolean>}`
+`resetMap(areaId) -> {Promise.<boolean>}`
 
 重设机器人地图区域
 
-##### 参数
+参数
 
 | 名称     | 数据类型 | 说明         |
 | -------- | -------- | ------------ |
 | `areaId` | string   | 地图区域标识 |
 
-##### 返回值 `Promise.<boolean>`
+返回值 `Promise.<boolean>`
 
 设置是否成功
 
 * `true` - 成功
 * `false` - 失败
 
-##### 示例
+示例
 
 ```typescript
 ...
@@ -359,25 +359,25 @@ const success = await axRobot.resetMap("<areaId>");
 ```
 ### 重新定位
 
-#### `resetPose(mapPose) -> {Promise.<boolean>}`
+`resetPose(mapPose) -> {Promise.<boolean>}`
 
 重设机器人位姿
 
-#### 参数
+参数
 
 | 名称             | 数据类型                    | 说明                   | 备注                                                                      |
 | ---------------- | --------------------------- | ---------------------- | ------------------------------------------------------------------------- |
 | `mapPose`        | [MapPose](#/Define-MapPose) | 位姿                   |                                                                           |
 | `isChargingPose` | boolean                     | 可选；是否为充电桩位姿 | **默认为充电桩位姿** <br> **`false`: 机器人当前位姿, `true`: 充电桩位姿** |
 
-#### 返回值 `Promise.<boolean>`
+返回值 `Promise.<boolean>`
 
 设置是否成功
 
 - `true` - 成功
 - `false` - 失败
 
-#### 示例
+示例
 
 ```typescript
 ...
@@ -391,22 +391,22 @@ const success = await resetPose({
 ```
 ### 更新地图
 
-#### `updateMap() -> {Promise.<boolean>}`
+`updateMap() -> {Promise.<boolean>}`
 
 更新机器人地图数据
 
-#### 参数
+参数
 
 无
 
-#### 返回值 `Promise.<boolean>`
+返回值 `Promise.<boolean>`
 
 更新是否成功
 
 * `true` - 成功
 * `false` - 失败
 
-#### 示例
+示例
 
 ```typescript
 ...
@@ -415,19 +415,19 @@ const success = await axRobot.updateMap();
 ```
 ### 获取当前区域站点
 
-#### `getPlaceList() -> {any}`
+`getPlaceList() -> {any}`
 
 获取当前区域站点列表
 
-#### 参数
+参数
 
 无
 
-#### 返回值 `any`
+返回值 `any`
 
 站点列表
 
-#### 示例
+示例
 
 ```typescript
 ...
@@ -436,21 +436,21 @@ const list = axRobot.getPlaceList();
 ```
 ### 获取所有站点
 
-#### `getPoiList(req) -> {Promise.<any>}`
+`getPoiList(req) -> {Promise.<any>}`
 
 获取站点列表
 
-#### 参数
+参数
 
 | 名称  | 数据类型                              | 说明     |
 | ----- | ------------------------------------- | -------- |
 | `req` | [RequestParam](#/Define-RequestParam) | 请求参数 |
 
-#### 返回值 `Promise.<any>`
+返回值 `Promise.<any>`
 
 站点列表
 
-#### 示例
+示例
 
 ```typescript
 ...
@@ -475,19 +475,19 @@ result.list.forEach(poi => {
 ```
 ### 获取机器人绑定的充电桩
 
-#### `getRobotOwnCharges() -> {Promise.<any>}`
+`getRobotOwnCharges() -> {Promise.<any>}`
 
 获取机器人绑定的充电桩列表
 
-#### 参数
+参数
 
 无
 
-#### 返回值 `Promise.<any>`
+返回值 `Promise.<any>`
 
 充电桩列表
 
-#### 示例
+示例
 
 ```typescript
 ...
@@ -509,15 +509,15 @@ charges.list.forEach(chargingPile => {
 ```
 ### 获取有效区域列表
 
-#### `getEffectiveAreaList() -> {Promise.<any>}`
+`getEffectiveAreaList() -> {Promise.<any>}`
 
 获取有效区域列表
 
-#### 参数
+参数
 
 无
 
-#### 返回值 `Promise.<any>`
+返回值 `Promise.<any>`
 
 | 字段名称               | 类型   | 说明                                                                   |
 | ---------------------- | ------ | ---------------------------------------------------------------------- |
@@ -542,7 +542,7 @@ charges.list.forEach(chargingPile => {
 }
 ```
 
-#### 示例
+示例
 
 ```typescript
 ...
@@ -552,19 +552,19 @@ const result = await getEffectiveAreaList();
 ```
 ### 获取机器人区域
 
-#### `getAreaList() -> {Promise.<any>}`
+`getAreaList() -> {Promise.<any>}`
 
 获取区域列表
 
-#### 参数
+参数
 
 无
 
-#### 返回值 `Promise.<any>`
+返回值 `Promise.<any>`
 
 区域列表
 
-#### 示例
+示例
 
 ```typescript
 ...
@@ -585,21 +585,21 @@ data.list.forEach(area => {
 ```
 ### 获取机器人所属业务标识
 
-#### `getBusinessId(mode) -> {Promise.<string>}`
+`getBusinessId(mode) -> {Promise.<string>}`
 
 获取机器人所属业务标识
 
-#### 参数
+参数
 
 | 名称   | 类型   | 说明             |
 | ------ | ------ | ---------------- |
 | `mode` | number | 可选；机器人模式 |
 
-#### 返回值 `Promise.<string>`
+返回值 `Promise.<string>`
 
 业务标识
 
-#### 示例
+示例
 
 ```typescript
 ...
@@ -608,21 +608,21 @@ const businessId = await axRobot.getBusinessId();
 ```
 ### 获取区域图片
 
-#### `getAreaPic(areaId) -> {Promise.<any>}`
+`getAreaPic(areaId) -> {Promise.<any>}`
 
 获取区域地图图片
 
-#### 参数
+参数
 
 | 名称     | 数据类型 | 说明     |
 | -------- | -------- | -------- |
 | `areaId` | string   | 区域标识 |
 
-#### 返回值 `Promise.<any>`
+返回值 `Promise.<any>`
 
 区域地图图片数据流
 
-#### 示例
+示例
 
 ```typescript
 ...
@@ -631,21 +631,21 @@ const mapData = await axRobot.getAreaPic("<areaId>");
 ```
 ### 设置机器人地图轨迹跟踪
 
-#### `setEnableTrack(enable) -> void`
+`setEnableTrack(enable) -> void`
 
 设置机器人运动轨迹跟踪（需地图显示）
 
-#### 参数
+参数
 
 | 名称     | 数据类型 | 说明                   |
 | -------- | -------- | ---------------------- |
 | `enable` | boolean  | 是否跟踪机器人运动轨迹 |
 
-#### 返回值
+返回值
 
 无
 
-#### 示例
+示例
 
 ```typescript
 ...
@@ -658,19 +658,19 @@ axRobot.setEnableTrack(true);
 
 ### 开始控制运动
 
-#### `beginControl() -> {void}`
+`beginControl() -> {void}`
 
 开启机器人移动控制
 
-##### 参数
+参数
 
 无
 
-##### 返回值
+返回值
 
 无
 
-##### 示例
+示例
 
 ```typescript
 ...
@@ -679,19 +679,19 @@ axRobot.beginControl();
 ```
 ### 结束控制运动
 
-#### `endControl() -> {void}`
+`endControl() -> {void}`
 
 关闭机器人移动控制
 
-##### 参数
+参数
 
 无
 
-##### 返回值
+返回值
 
 无
 
-##### 示例
+示例
 
 ```typescript
 ...
@@ -700,21 +700,21 @@ axRobot.endControl();
 ```
 ### 单步运动
 
-#### `motionFor(type) -> {void}`
+`motionFor(type) -> {void}`
 
 机器人运动控制
 
-##### 参数
+参数
 
 | 名称   | 数据类型                          | 说明     |
 | ------ | --------------------------------- | -------- |
 | `type` | [MotionType](#/Define-MotionType) | 运动方式 |
 
-##### 返回值
+返回值
 
 无
 
-##### 示例
+示例
 
 ```typescript
 ...
@@ -723,22 +723,22 @@ axRobot.motionFor(MotionType.Forward);
 ```
 ### 双步运动
 
-#### `motionControl(linearVelocity, angularVelocity) -> {void}`
+`motionControl(linearVelocity, angularVelocity) -> {void}`
 
 控制机器人移动
 
-##### 参数
+参数
 
 | 名称              | 数据类型 | 说明       |
 | ----------------- | -------- | ---------- |
 | `linearVelocity`  | number   | 移动线速度 |
 | `angularVelocity` | number   | 移动角速度 |
 
-##### 返回值
+返回值
 
 无
 
-##### 示例
+示例
 
 ```typescript
 ...
@@ -747,20 +747,20 @@ axRobot.motionControl(0.1, 0.2);
 ```
 ### 设置急停
 
-#### `setEmergency(type) -> {void}`
+`setEmergency(type) -> {void}`
 
 设置机器人进入急停状态
-##### 参数
+参数
 
 | 名称   | 数据类型                                | 说明     |
 | ------ | --------------------------------------- | -------- |
 | `type` | [EmergencyType](#/Define-EmergencyType) | 急停方法 |
 
-##### 返回值
+返回值
 
 无
 
-##### 示例
+示例
 
 ```typescript
 ...
@@ -771,21 +771,21 @@ axRobot.setEmergency(EmergencyType.Stop); // 结束急停状态
 ```
 ### 定点移动
 
-#### `moveTo(pose) -> {void}`
+`moveTo(pose) -> {void}`
 
 机器人移动到指定位置
 
-##### 参数
+参数
 
 | 名称   | 数据类型              | 说明 |
 | ------ | --------------------- | ---- |
 | `pose` | [Pose](#/Define-Pose) | 位姿 |
 
-##### 返回值
+返回值
 
 无
 
-##### 示例
+示例
 
 ```typescript
 ...
@@ -798,11 +798,11 @@ axRobot.moveTo({
 ```
 ### 回桩充电
 
-#### `goHome(pose) -> {Promise.<boolean>}`
+`goHome(pose) -> {Promise.<boolean>}`
 
 控制机器人回充电桩
 
-##### 参数
+参数
 
 | 名称   | 数据类型              | 说明 |
 | ------ | --------------------- | ---- |
@@ -815,7 +815,7 @@ axRobot.moveTo({
 * `true` - 成功
 * `false` - 失败
 
-##### 示例
+示例
 
 ```typescript
 ...
@@ -828,21 +828,21 @@ axRobot.goHome({
 ```
 ### 订阅机器人状态
 
-#### `subscribeRealState(listener) -> {void}`
+`subscribeRealState(listener) -> {void}`
 
 订阅机器人实时状态
 
-##### 参数
+参数
 
 | 名称       | 数据类型                                   | 说明                   |
 | ---------- | ------------------------------------------ | ---------------------- |
 | `listener` | [OnRobotListner](#/Define-OnRobotListener) | 机器人实时状态订阅回调 |
 
-##### 返回值
+返回值
 
 无
 
-##### 示例
+示例
 
 ```typescript
 ...
@@ -873,19 +873,19 @@ axRobot.subscribeRealState({
 ```
 ### 获取机器人当前状态
 
-#### `getState() -> {Promise.<any>}`
+`getState() -> {Promise.<any>}`
 
 单次获取机器人的当前状态
 
-##### 参数
+参数
 
 无
 
-##### 返回值 `Promise.<any>`
+返回值 `Promise.<any>`
 
 机器人当前状态
 
-##### 示例
+示例
 
 ```typescript
 ...
@@ -913,24 +913,24 @@ console.log(state.timestamp); // 机器人状态的时间戳
 ```
 ### 设置速度
 
-#### `setSpeed(speed) -> {Promise.<boolean>}`
+`setSpeed(speed) -> {Promise.<boolean>}`
 
 设置机器人移动速度
 
-##### 参数
+参数
 
 | 名称    | 数据类型 | 说明                  |
 | ------- | -------- | --------------------- |
 | `speed` | number   | 移动速度，单位：米/秒 |
 
-##### 返回值 `Promise.<boolean>`
+返回值 `Promise.<boolean>`
 
 是否成功
 
 * `true` - 成功
 * `false` - 失败
 
-##### 示例
+示例
 
 ```typescript
 ...
@@ -939,25 +939,25 @@ const success = await axRobot.setSpeed(0.5);
 ```
 ### 设置音量
 
-#### `setVolume(volume, mode) -> {Promise.<boolean>}`
+`setVolume(volume, mode) -> {Promise.<boolean>}`
 
 设置机器人音量
 
-##### 参数
+参数
 
 | 名称     | 数据类型 | 说明                                   |
 | -------- | -------- | -------------------------------------- |
 | `volume` | number   | 音量，取值范围 0~100                   |
 | `mode`   | number   | 执行端模式<br/>1 - 上位机<br/>2 - 底盘 |
 
-##### 返回值 `Promise.<boolean>`
+返回值 `Promise.<boolean>`
 
 设置是否成功
 
 * `true` - 成功
 * `false` - 失败
 
-##### 示例
+示例
 
 ```typescript
 ...
@@ -966,24 +966,24 @@ const success = await axRobot.setVolume(50, 1);
 ```
 ### 关闭背景音乐
 
-#### `stopPlayAudio(mode) -> {Promise.<boolean>}`
+`stopPlayAudio(mode) -> {Promise.<boolean>}`
 
 关闭背景音乐
 
-##### 参数
+参数
 
 | 名称   | 类型   | 说明                     |
 | ------ | ------ | ------------------------ |
 | `mode` | number | 1 - 上位机<br />2 - 底盘 |
 
-##### 返回值 `Promise.<boolean>`
+返回值 `Promise.<boolean>`
 
 是否成功
 
 * true - 成功
 * false - 失败
 
-##### 示例
+示例
 
 ```typescript
 ...
@@ -992,24 +992,24 @@ const success = await axRobot.stopPlayAudio(1);
 ```
 ### 设置音频播报
 
-#### `setPlayAudio(playAudio) -> {Promise.<boolean>}`
+`setPlayAudio(playAudio) -> {Promise.<boolean>}`
 
 设置音频播报
 
-##### 参数
+参数
 
 | 名称   | 类型   | 说明                     |
 | ------ | ------ | ------------------------ |
 | `playAudio` | [PlayAudio](#/Define-PlayAudio) | 播报音频 |
 
-##### 返回值 `Promise.<boolean>`
+返回值 `Promise.<boolean>`
 
 是否成功
 
 * true - 成功
 * false - 失败
 
-##### 示例
+示例
 
 ```typescript
 ...
@@ -1027,22 +1027,22 @@ const success = await axRobot.setPlayAudio(playAudio);
 ```
 ### 清除车轮过载
 
-#### `removeWheelOverload() -> {Promise.<boolean>}`
+`removeWheelOverload() -> {Promise.<boolean>}`
 
 清除车轮过载
 
-##### 参数
+参数
 
 无
 
-##### 返回值 `Promise.<boolean>`
+返回值 `Promise.<boolean>`
 
 是否成功
 
 * true - 成功
 * false - 失败
 
-##### 示例
+示例
 
 ```typescript
 ...
@@ -1051,19 +1051,19 @@ const success = await axRobot.removeWheelOverload();
 ```
 ### 获取机器人标识
 
-#### `getRobotId() -> {string}`
+`getRobotId() -> {string}`
 
 获取当前连接机器人的标识
 
-##### 参数
+参数
 
 无
 
-##### 返回值 `string`
+返回值 `string`
 
 机器人标识
 
-##### 示例
+示例
 
 ```typescript
 ...
@@ -1072,22 +1072,22 @@ const robotId = axRobot.getRobotId();
 ```
 ### 重启机器人
 
-#### `restartRobot() -> {Promise.<boolean>}`
+`restartRobot() -> {Promise.<boolean>}`
 
 重新启动机器人
 
-##### 参数
+参数
 
 无
 
-##### 返回值 `Promise.<boolean>`
+返回值 `Promise.<boolean>`
 
 设置是否成功
 
 * `true` - 成功
 * `false` - 失败
 
-##### 示例
+示例
 
 ```typescript
 ...
@@ -1096,22 +1096,22 @@ const success = await axRobot.restartRobot();
 ```
 ### 设置全局定位
 
-#### `setGlobalPosition() -> {Promise.<boolean>}`
+`setGlobalPosition() -> {Promise.<boolean>}`
 
 设置机器人全局位置
 
-##### 参数
+参数
 
 无
 
-##### 返回值 `Promise.<boolean>`
+返回值 `Promise.<boolean>`
 
 设置是否可信
 
 * `true` - 可信
 * `false` - 不可信
 
-##### 示例
+示例
 
 ```typescript
 ...
@@ -1120,24 +1120,24 @@ const success = await axRobot.setGlobalPosition();
 ```
 ### 设置服务器信息
 
-#### `setServerInfos(serverInfo) -> {Promise.<boolean>}`
+`setServerInfos(serverInfo) -> {Promise.<boolean>}`
 
 设置机器人连接的服务信息
 
-##### 参数
+参数
 
 | 名称         | 类型                              | 说明       |
 | ------------ | --------------------------------- | ---------- |
 | `serverInfo` | [ServerInfo](#/Define-ServerInfo) | 服务器信息 |
 
-##### 返回值 `Promise.<boolean>`
+返回值 `Promise.<boolean>`
 
 是否成功
 
 - true - 成功
 - false - 失败
 
-##### 示例
+示例
 
 ```typescript
 ...
@@ -1151,25 +1151,25 @@ const success = await axRobot.setServerInfos(serverInfo);
 ```
 ### 设置wifi
 
-#### `setWifi(ssId, password) -> {Promise.<boolean>}`
+`setWifi(ssId, password) -> {Promise.<boolean>}`
 
 设置机器人底盘wifi
 
-##### 参数
+参数
 
 | 名称       | 类型   | 说明    |
 | ---------- | ------ | ------- |
 | `ssId`     | string | wifi 名 |
 | `password` | string | 密码    |
 
-##### 返回值 `Promise.<boolean>`
+返回值 `Promise.<boolean>`
 
 是否成功
 
 - true - 成功
 - false - 失败
 
-##### 示例
+示例
 
 ```typescript
 ...
@@ -1178,24 +1178,24 @@ const success = await axRobot.setWifi("test-wifi", "123456");
 ```
 ### 设置网络模式
 
-####  `setRouteMode(mode) -> {Promise.<boolean>}`
+ `setRouteMode(mode) -> {Promise.<boolean>}`
 
 设置机器人上网模式
 
-#### # 参数
+# 参数
 
 | 名称   | 类型   | 说明                     |
 | ------ | ------ | ------------------------ |
 | `mode` | number | 网络类型<br/> 0: 头壳供网<br/> 1: 底盘wifi供网<br/> 2: 底盘4G供网<br/> 3: 底盘供网 |
 
-#### ## 返回值 `Promise.<boolean>`
+## 返回值 `Promise.<boolean>`
 
 是否成功
 
 * true - 成功
 * false - 失败
 
-#### ## 示例
+## 示例
 
 ```typescript
 ...
@@ -1204,19 +1204,19 @@ const success = await axRobot.setRouteMode(0);
 ```
 ### 获取网络模式
 
-#### `getRouteMode() -> {Promise.<string>}`
+`getRouteMode() -> {Promise.<string>}`
 
 获取机器人网络模式
 
-##### 参数
+参数
 
 无
 
-##### 返回值 `Promise.<string>`
+返回值 `Promise.<string>`
 
 网络模式
 
-##### 示例
+示例
 
 ```typescript
 const mode = await axRobot.getRouteMode();
@@ -1228,26 +1228,26 @@ console.log(mode);
 ## 硬件控制
 ### 喷雾器控制
 
-#### 方法
+方法
 
-#### `openSprayer(gear) → {Promise.<boolean>}`
+`openSprayer(gear) → {Promise.<boolean>}`
 
 打开喷雾器
 
-##### 参数
+参数
 
 | 名称   | 类型   | 说明 |
 | ------ | ------ | ---- |
 | `gear` | number | 档位 |
 
-##### 返回值 `Promise.<boolean>`
+返回值 `Promise.<boolean>`
 
 是否成功
 
 * `true` - 成功
 * `false` - 失败
 
-##### 示例
+示例
 
 ```javascript=1
 ...
@@ -1257,17 +1257,17 @@ const success = await axRobot.openSprayer("<gear>");
 
 
 
-#### `closeSprayer() → {Promise.<boolean>}`
+`closeSprayer() → {Promise.<boolean>}`
 
 关闭喷雾器
-##### 返回值 `Promise.<boolean>`
+返回值 `Promise.<boolean>`
 
 是否成功
 
 * `true` - 成功
 * `false` - 失败
 
-##### 示例
+示例
 
 ```javascript=1
 ...
@@ -1276,27 +1276,27 @@ const success = await axRobot.closeSprayer();
 ```
 ### 箱门控制
 
-#### 方法
+方法
 
-#### `openBoxDoor(doorIds, mode) → {Promise.<boolean>}`
+`openBoxDoor(doorIds, mode) → {Promise.<boolean>}`
 
 打开箱门
 
-##### 参数
+参数
 
 | 名称      | 类型     | 必填 | 说明                                      |
 | --------- | -------- | ---- | ----------------------------------------- |
 | `doorIds` | number[] | 是   | 箱门号列表，取值范围：1~4。               |
 | `mode`    | number   | 否   | 执行端模式：1=上位机，2=底盘；默认值：1。 |
 
-##### 返回值 `Promise.<boolean>`
+返回值 `Promise.<boolean>`
 
 是否成功
 
 * `true` - 成功
 * `false` - 失败
 
-##### 示例
+示例
 
 ```javascript=1
 ...
@@ -1307,25 +1307,25 @@ const success = await axRobot.openBoxDoor([1], 1);
 
 
 
-#### `closeBoxDoor(doorIds, mode) → {Promise.<boolean>}`
+`closeBoxDoor(doorIds, mode) → {Promise.<boolean>}`
 
 关闭箱门
 
-##### 参数
+参数
 
 | 名称      | 类型     | 必填 | 说明                                      |
 | --------- | -------- | ---- | ----------------------------------------- |
 | `doorIds` | number[] | 是   | 箱门号列表，取值范围：1~4。               |
 | `mode`    | number   | 否   | 执行端模式：1=上位机，2=底盘；默认值：1。 |
 
-##### 返回值 `Promise.<boolean>`
+返回值 `Promise.<boolean>`
 
 是否成功
 
 * `true` - 成功
 * `false` - 失败
 
-##### 示例
+示例
 
 ```javascript=1
 ...
@@ -1335,26 +1335,26 @@ const success = await axRobot.closeBoxDoor([2], 1);
 ```
 ### 灯带控制
 
-#### 方法
+方法
 
-#### `openLightBelt(lightBelt) → {Promise.<boolean>}`
+`openLightBelt(lightBelt) → {Promise.<boolean>}`
 
 打开灯带
 
-##### 参数
+参数
 
 | 名称        | 类型                            | 说明 |
 | ----------- | ------------------------------- | ---- |
 | `lightBelt` | [LightBelt](#/Define-LightBelt) | 档位 |
 
-##### 返回值 `Promise.<boolean>`
+返回值 `Promise.<boolean>`
 
 是否成功
 
 * `true` - 成功
 * `false` - 失败
 
-##### 示例
+示例
 
 ```javascript=1
 ...
@@ -1371,22 +1371,22 @@ const success = await axRobot.openLightBelt(lightBelt);
 
 
 
-#### `closeLightBelt(lightBelt) → {Promise.<boolean>}`
+`closeLightBelt(lightBelt) → {Promise.<boolean>}`
 
 关闭灯带
-##### 参数
+参数
 
 | 名称        | 类型                            | 说明 |
 | ----------- | ------------------------------- | ---- |
 | `lightBelt` | [LightBelt](#/Define-LightBelt) | 档位 |
-##### 返回值 `Promise.<boolean>`
+返回值 `Promise.<boolean>`
 
 是否成功
 
 * `true` - 成功
 * `false` - 失败
 
-##### 示例
+示例
 
 ```javascript=1
 ...
@@ -1404,21 +1404,21 @@ const success = await axRobot.closeLightBelt(lightBelt);
 ## 动作任务
 ### 订阅任务状态
 
-#### 方法
+方法
 
-#### `subscribeTaskState(listener) -> {void}`
+`subscribeTaskState(listener) -> {void}`
 
 订阅任务状态。
 
-##### 参数
+参数
 
 | 名称       | 类型                                      | 说明         |
 | ---------- | ----------------------------------------- | ------------ |
 | `listener` | [OnTaskListener](#/Define-OnTaskListener) | 任务状态回调 |
 
-##### 返回值 `void`
+返回值 `void`
 
-##### 示例
+示例
 
 ```javascript=1
 ...
@@ -1432,26 +1432,26 @@ axRobot.subscribeTaskState({
 ```
 ### 开始执行任务
 
-#### 方法
+方法
 
-#### `startTask(task) -> {Promise.<boolean>}`
+`startTask(task) -> {Promise.<boolean>}`
 
 开始执行任务。
 
-##### 参数
+参数
 
 | 名称   | 类型                          | 说明     |
 | ------ | ----------------------------- | -------- |
 | `task` | [TaskInfo](#/Define-TaskInfo) | 任务信息 |
 
-##### 返回值 `Promise.<boolean>`
+返回值 `Promise.<boolean>`
 
 是否成功
 
 * `true` - 成功
 * `false` - 失败
 
-#### 示例
+示例
 
 ```javascript=1
 ...
@@ -1484,20 +1484,20 @@ const success = await axRobot.startTask(task);
 ```
 ### 暂停任务
 
-#### 方法
+方法
 
-#### `pauseTask() -> {Promise.<boolean>}`
+`pauseTask() -> {Promise.<boolean>}`
 
 暂停正在执行的任务。
 
-##### 返回值 `Promise.<boolean>`
+返回值 `Promise.<boolean>`
 
 是否成功
 
 * `true` - 成功
 * `false` - 失败
 
-##### 示例
+示例
 
 ```javascript=1
 ...
@@ -1506,20 +1506,20 @@ const success = await axRobot.pauseTask();
 ```
 ### 继续任务
 
-#### 方法
+方法
 
-#### `continueTask() -> {Promise.<boolean>}`
+`continueTask() -> {Promise.<boolean>}`
 
 继续正在执行的任务（主要针对人机交互动作而暂停的任务）。
 
-##### 返回值 `Promise.<boolean>`
+返回值 `Promise.<boolean>`
 
 是否成功
 
 * `true` - 成功
 * `false` - 失败
 
-##### 示例
+示例
 
 ```javascript=1
 ...
@@ -1528,20 +1528,20 @@ const success = await axRobot.continueTask();
 ```
 ### 取消任务
 
-#### 方法
+方法
 
-#### `cancelTask() -> {Promise.<boolean>}`
+`cancelTask() -> {Promise.<boolean>}`
 
 取消当前正在执行的任务。
 
-##### 返回值 `Promise.<boolean>`
+返回值 `Promise.<boolean>`
 
 是否成功
 
 * `true` - 成功
 * `false` - 失败
 
-##### 示例
+示例
 
 ```javascript=1
 ...
@@ -1550,22 +1550,22 @@ const success = await axRobot.cancelTask();
 ```
 ### 恢复任务
 
-#### `resumeTask() -> {Promise.<boolean>}`
+`resumeTask() -> {Promise.<boolean>}`
 
 恢复任务
 
-##### 参数
+参数
 
 无
 
-##### 返回值
+返回值
 
 是否执行成功
 
 * true - 成功
 * false - 失败
 
-##### 示例
+示例
 
 ```typescript
 ...
@@ -1574,17 +1574,17 @@ const success = await resumeTask();
 ```
 ### 获取当前任务
 
-#### `getCurrentTask() -> {Promise.<any>}`
+`getCurrentTask() -> {Promise.<any>}`
 
 获取当前正在执行的任务信息。
 
-##### 返回值 `Promise.<any>`
+返回值 `Promise.<any>`
 
 | 名称   | 类型 | 说明     |
 | ------ | ---- | -------- |
 | `task` | any  | 任务信息 |
 
-##### 示例
+示例
 
 ```javascript=1
 ...
@@ -1607,25 +1607,25 @@ console.log(task.taskId); // 任务标识
 ```
 ### 更新任务
 
-#### `updateTask(taskId, pts) -> {Promise.<boolean>}`
+`updateTask(taskId, pts) -> {Promise.<boolean>}`
 
 更新任务。
 
-##### 参数
+参数
 
 | 名称     | 类型   | 说明                                          |
 | -------- | ------ | --------------------------------------------- |
 | `taskId` | string | 任务标识                                      |
 | `pts`    | Array  | 任务点列表；参考开始执行任务的 `taskPts` 参数 |
 
-##### 返回值 `Promise.<boolean>`
+返回值 `Promise.<boolean>`
 
 是否成功
 
 * `true` - 成功
 * `false` - 失败
 
-##### 示例
+示例
 
 ```javascript=1
 ...
@@ -1635,26 +1635,26 @@ const success = await axRobot.updateTask("<taskId>", <pts>);
 ```
 ### 重新开始任务
 
-#### 方法
+方法
 
-#### `restartTask(taskId) -> {Promise.<boolean>}`
+`restartTask(taskId) -> {Promise.<boolean>}`
 
 重新开始已暂停或结束的任务。
 
-##### 参数
+参数
 
 | 名称     | 类型   | 说明     |
 | -------- | ------ | -------- |
 | `taskId` | string | 任务标识 |
 
-##### 返回值 `Promise.<boolean>`
+返回值 `Promise.<boolean>`
 
 是否成功
 
 * `true` - 成功
 * `false` - 失败
 
-##### 示例
+示例
 
 ```javascript=1
 ...
@@ -1665,24 +1665,24 @@ const success = await axRobot.restartTask("<taskId>");
 ## 巡游路线
 ### 设置/更新巡游路线
 
-#### `saveCruise(cruiseInfo) -> {Promise<boolean>}`
+`saveCruise(cruiseInfo) -> {Promise<boolean>}`
 
 设置/更新巡游路线
 
-##### 参数
+参数
 
 | 名称         | 类型                              | 说明         |
 | ------------ | --------------------------------- | ------------ |
 | `cruiseInfo` | [CruiseInfo](#/Define-CruiseInfo) | 巡游路线信息 |
 
-##### 返回值 `Promise.<boolean>`
+返回值 `Promise.<boolean>`
 
 是否成功
 
 - true - 成功
 - false - 失败
 
-##### 示例
+示例
 
 ```typescript
 ...
@@ -1701,23 +1701,23 @@ const success = await axRobot.saveCruise(cruiseInfo);
 ```
 ### 获取巡游路线
 
-#### `getCruises() -> {Promise<any>}`
+`getCruises() -> {Promise<any>}`
 
 获取巡游路线
 
-##### 参数
+参数
 
 | 名称         | 类型   | 说明               |
 | ------------ | ------ | ------------------ |
 | `businessId` | string | 可选; 业务标识 |
 
-##### 返回值 `Promise.<any>`
+返回值 `Promise.<any>`
 
 | 名称      | 类型 | 说明     |
 | --------- | ---- | -------- |
 | `result` | any  | 巡游信息 |
 
-##### 示例
+示例
 
 ```typescript
 ...
@@ -1732,24 +1732,24 @@ console.log(cruise.sites)
 ...
 ```
 ### 删除巡游路线
-#### `deleteCruise(ids) -> {Promise<boolean>}`
+`deleteCruise(ids) -> {Promise<boolean>}`
 
 删除巡游路线
 
-##### 参数
+参数
 
 | 名称  | 类型     | 说明             |
 | ----- | -------- | ---------------- |
 | `ids` | number[] | 巡游路线标识集合 |
 
-##### 返回值 `Promise.<boolean>`
+返回值 `Promise.<boolean>`
 
 是否成功
 
 - true - 成功
 - false - 失败
 
-##### 示例
+示例
 
 ```typescript
 ...
@@ -1758,24 +1758,24 @@ const success = await axRobot.deleteCruise(ids);
 ```
 ### 同步云端巡游路线
 
-#### `syncCruiseCloud(businessId) -> {Promise<boolean>}`
+`syncCruiseCloud(businessId) -> {Promise<boolean>}`
 
 同步云端巡游路线
 
-##### 参数
+参数
 
 | 名称         | 类型   | 说明     |
 | ------------ | ------ | -------- |
 | `businessId` | string | 业务标识 |
 
-##### 返回值 `Promise.<boolean>`
+返回值 `Promise.<boolean>`
 
 是否成功
 
 - true - 成功
 - false - 失败
 
-##### 示例
+示例
 
 ```typescript
 ...
@@ -1784,22 +1784,22 @@ const success = await axRobot.syncCruiseCloud(businessId);
 ```
 ### 本地上传到云端巡游路线
 
-#### `syncCruiseLocal() -> {Promise<boolean>}`
+`syncCruiseLocal() -> {Promise<boolean>}`
 
 本地上传到云端巡游路线
 
-##### 参数
+参数
 
 无
 
-##### 返回值 `Promise.<boolean>`
+返回值 `Promise.<boolean>`
 
 是否成功
 
 - true - 成功
 - false - 失败
 
-##### 示例
+示例
 
 ```typescript
 ...
@@ -1810,21 +1810,21 @@ const success = await axRobot.syncCruiseLocal();
 ## 地图操作
 ### 地图交互
 
-#### `setAreaMap(areaId) -> {void}`
+`setAreaMap(areaId) -> {void}`
 
 设置区域地图
 
-##### 参数
+参数
 
 | 名称     | 数据类型 | 说明         |
 | -------- | -------- | ------------ |
 | `areaId` | string   | 地图区域标识 |
 
-##### 返回值
+返回值
 
 无
 
-##### 示例
+示例
 
 ```typescript
 ...
@@ -1832,21 +1832,21 @@ axMap.setAreaMap("<areaId>");
 ...
 ```
 
-#### `setMapCenter(coordinates) -> {void}`
+`setMapCenter(coordinates) -> {void}`
 
 设置地图中心点
 
-##### 参数
+参数
 
 | 名称          | 数据类型      | 说明              |
 | ------------- | ------------- | ----------------- |
 | `coordinates` | array<number> | 中心点坐标 [x, y] |
 
-##### 返回值
+返回值
 
 无
 
-##### 示例
+示例
 
 ```typescript
 ...
@@ -1854,21 +1854,21 @@ axMap.setMapCenter([0, 0]);
 ...
 ```
 
-#### `zoomTo(zoom) -> {void}`
+`zoomTo(zoom) -> {void}`
 
 设置地图缩放级别
 
-##### 参数
+参数
 
 | 名称   | 数据类型 | 说明                        |
 | ------ | -------- | --------------------------- |
 | `zoom` | number   | 地图缩放级别，取值范围 0~22 |
 
-##### 返回值
+返回值
 
 无
 
-##### 示例
+示例
 
 ```typescript
 ...
@@ -1876,21 +1876,21 @@ axMap.zoomTo(10);
 ...
 ```
 
-#### `fly(coordinates) -> {void}`
+`fly(coordinates) -> {void}`
 
 地图飞至某点
 
-##### 参数
+参数
 
 | 名称          | 数据类型      | 说明              |
 | ------------- | ------------- | ----------------- |
 | `coordinates` | array<number> | 目标点坐标 [x, y] |
 
-##### 返回值
+返回值
 
 无
 
-##### 示例
+示例
 
 ```typescript
 ...
@@ -1898,17 +1898,17 @@ axMap.fly([0, 0]);
 ...
 ```
 
-#### `getCurrentPointPosition(featureId) -> {object}`
+`getCurrentPointPosition(featureId) -> {object}`
 
 获取当前选中点位姿
 
-##### 参数
+参数
 
 | 名称        | 数据类型 | 说明   |
 | ----------- | -------- | ------ |
 | `featureId` | string   | 点标识 |
 
-##### 返回值 `object`
+返回值 `object`
 
 位姿信息
 
@@ -1916,7 +1916,7 @@ axMap.fly([0, 0]);
 * `y` - 坐标 y 分量
 * `yaw` - 朝向角
 
-##### 示例
+示例
 
 ```typescript
 ...
@@ -1926,21 +1926,21 @@ console.log(pose); // {x:1, y: 2, yaw: 3}
 ...
 ```
 
-#### `getFeature(id) -> {object}`
+`getFeature(id) -> {object}`
 
 根据标识获取 feature 信息
 
-##### 参数
+参数
 
 | 名称 | 数据类型 | 说明         |
 | ---- | -------- | ------------ |
 | `id` | string   | feature 标识 |
 
-##### 返回值 `object`
+返回值 `object`
 
 feature 信息；结构参考 [https://geojson.org/](https://geojson.org/)
 
-##### 示例
+示例
 
 ```typescript
 ...
@@ -1948,19 +1948,19 @@ const feature = axMap.getFeature("<featureId>");
 ...
 ```
 
-#### `getPlaceList() -> {any}`
+`getPlaceList() -> {any}`
 
 获取所有位置点
 
-##### 参数
+参数
 
 无
 
-##### 返回值 `any`
+返回值 `any`
 
 位置点列表；结构参考 [https://geojson.org/](https://geojson.org/)
 
-##### 示例
+示例
 
 ```typescript
 ...
@@ -1968,21 +1968,21 @@ const list = axMap.getPlaceList();
 ...
 ```
 
-#### `setClickMapCallback(callback) -> {void}`
+`setClickMapCallback(callback) -> {void}`
 
 设置点击地图回调方法
 
-##### 参数
+参数
 
 | 名称       | 数据类型 | 说明     |
 | ---------- | -------- | -------- |
 | `callback` | function | 回调方法 |
 
-##### 返回值
+返回值
 
 无
 
-##### 示例
+示例
 
 ```typescript
 ...
@@ -1993,21 +1993,21 @@ axMap.setClickMapCallback(val => {
 ...
 ```
 
-#### `setSelectedFeatures(featureId) -> {void}`
+`setSelectedFeatures(featureId) -> {void}`
 
 根据标识选中地图中的 feature
 
-##### 参数
+参数
 
 | 名称        | 数据类型 | 说明                                      |
 | ----------- | -------- | ----------------------------------------- |
 | `featureId` | string   | feature 标识，多个 feature 标识用逗号分隔 |
 
-##### 返回值
+返回值
 
 无
 
-##### 示例
+示例
 
 ```typescript
 ...
@@ -2016,22 +2016,22 @@ axMap.setSelectedFeatures("<featureId>");
 ```
 ### 叠加物操作
 
-#### `addPoint(coordinates, properties opt) -> {string}`
+`addPoint(coordinates, properties opt) -> {string}`
 
 向地图中添加点
 
-##### 参数
+参数
 
 | 名称          | 数据类型 | 说明             |
 | ------------- | -------- | ---------------- |
 | `coordinates` | number[] | 点坐标 [x, y]    |
 | `properties`  | object   | 可选；自定义属性 |
 
-##### 返回值 `string`
+返回值 `string`
 
 添加点的 feature 标识
 
-##### 示例
+示例
 
 ```typescript
 ...
@@ -2045,22 +2045,22 @@ axMap.addPoint([0, 0], {
 ...
 ```
 
-#### `addLine(coordinates, properties opt) -> {string}`
+`addLine(coordinates, properties opt) -> {string}`
 
 向地图中添加线
 
-##### 参数
+参数
 
 | 名称          | 数据类型 | 说明             |
 | ------------- | -------- | ---------------- |
 | `coordinates` | array[]  | 线上的点坐标数组 |
 | `properties`  | object   | 可选；自定义属性 |
 
-##### 返回值 `string`
+返回值 `string`
 
 添加线的 feature 标识
 
-##### 示例
+示例
 
 ```typescript
 ...
@@ -2072,11 +2072,11 @@ axMap.addLine([[0, 0], [10, 10], {
 ...
 ```
 
-#### `addMarker(imgSrc, coordinates, yaw) -> {any}`
+`addMarker(imgSrc, coordinates, yaw) -> {any}`
 
 向地图中添加 marker
 
-##### 参数
+参数
 
 | 名称          | 数据类型 | 说明        |
 | ------------- | -------- | ----------- |
@@ -2084,11 +2084,11 @@ axMap.addLine([[0, 0], [10, 10], {
 | `coordinates` | number[] | 坐标 [x, y] |
 | `yaw`         | number   | 朝向角度    |
 
-##### 返回值 `any`
+返回值 `any`
 
 marker 对象
 
-##### 示例
+示例
 
 ```typescript
 ...
@@ -2096,11 +2096,11 @@ const marker = axMap.addMarker("<imgSrc>", [0, 0], 0);
 ...
 ```
 
-#### `setMarkerProperties(marker, coordinates, yaw) -> {void}`
+`setMarkerProperties(marker, coordinates, yaw) -> {void}`
 
 设置 marker 属性
 
-##### 参数
+参数
 
 | 名称          | 数据类型 | 说明          |
 | ------------- | -------- | ------------- |
@@ -2108,11 +2108,11 @@ const marker = axMap.addMarker("<imgSrc>", [0, 0], 0);
 | `coordinates` | number[] | 新坐标 [x, y] |
 | `yaw`         | number   | 新的朝向角度  |
 
-##### 返回值
+返回值
 
 无
 
-##### 示例
+示例
 
 ```typescript
 ...
@@ -2120,21 +2120,21 @@ axMap.setMarkerProperties(marker, [1, 1], 0);
 ...
 ```
 
-#### `removeMarker(marker) -> {void}`
+`removeMarker(marker) -> {void}`
 
 从地图中删除 marker
 
-##### 参数
+参数
 
 | 名称     | 数据类型 | 说明        |
 | -------- | -------- | ----------- |
 | `marker` | any      | Marker 对象 |
 
-##### 返回值
+返回值
 
 无
 
-##### 示例
+示例
 
 ```typescript
 ...
@@ -2143,19 +2143,19 @@ axMap.removeMarker(marker);
 ```
 ### 地图编辑
 
-#### `clearAreaMap() -> {void}`
+`clearAreaMap() -> {void}`
 
 清除区域地图
 
-##### 参数
+参数
 
 无
 
-##### 返回值
+返回值
 
 无
 
-##### 示例
+示例
 
 ```typescript
 ...
@@ -2163,19 +2163,19 @@ axMap.clearAreaMap();
 ...
 ```
 
-#### `clearFeature() -> {void}`
+`clearFeature() -> {void}`
 
 清空地图数据
 
-##### 参数
+参数
 
 无
 
-##### 返回值
+返回值
 
 无
 
-##### 示例
+示例
 
 ```typescript
 ...
@@ -2183,21 +2183,21 @@ axMap.clearFeature();
 ...
 ```
 
-#### `deleteFeature(id) -> {void}`
+`deleteFeature(id) -> {void}`
 
 删除指定标识的 feature
 
-##### 参数
+参数
 
 | 名称 | 数据类型 | 说明         |
 | ---- | -------- | ------------ |
 | `id` | string   | feature 标识 |
 
-##### 返回值
+返回值
 
 无
 
-##### 示例
+示例
 
 ```typescript
 ...
@@ -2205,22 +2205,22 @@ axMap.deleteFeature("<featureId>");
 ...
 ```
 
-#### `editPose(coordinates, properties opt) -> {void}`
+`editPose(coordinates, properties opt) -> {void}`
 
 设置当前点位姿
 
-##### 参数
+参数
 
 | 名称           | 数据类型      | 说明             |
 | -------------- | ------------- | ---------------- |
 | `coordinates` | array<number> | 坐标 [x, y]      |
 | `properties`   | object        | 可选；自定义属性 |
 
-##### 返回值
+返回值
 
 无
 
-##### 示例
+示例
 
 ```typescript
 ...
@@ -2228,19 +2228,19 @@ axMap.editPose([0, 0]);
 ...
 ```
 
-#### `endEditPose() -> {object}`
+`endEditPose() -> {object}`
 
 取消设置当前点位姿
 
-##### 参数
+参数
 
 无
 
-##### 返回值 `object`
+返回值 `object`
 
 编辑后的位姿
 
-##### 示例
+示例
 
 ```typescript
 ...
@@ -2249,11 +2249,11 @@ const post = axMap.endEditPose();
 ```
 ### 其他
 
-#### `beautifyMapImg(imgUrl, obstacle, throughArea, other) -> {Promise.<string>}`
+`beautifyMapImg(imgUrl, obstacle, throughArea, other) -> {Promise.<string>}`
 
 美化地图图片
 
-##### 参数
+参数
 
 | 名称          | 数据类型 | 说明                                                       |
 | ------------- | -------- | ---------------------------------------------------------- |
@@ -2262,11 +2262,11 @@ const post = axMap.endEditPose();
 | `throughArea` | object   | 可通行区载 RGBA 颜色值                                     |
 | `other`       | object   | 其他区域 RGBA 颜色值                                       |
 
-##### 返回值 `Promise.<string>`
+返回值 `Promise.<string>`
 
 美化后的图片地址
 
-##### 示例
+示例
 
 ```typescript
 ...
@@ -2274,21 +2274,21 @@ const newImg = await axMap.beautifyMapImg("<imgUrl>", {...}, {...}, {...});
 ...
 ```
 
-#### `project(coordinates) -> {array.<number>}`
+`project(coordinates) -> {array.<number>}`
 
 将地图坐标转换为像素偏移
 
-##### 参数
+参数
 
 | 名称          | 数据类型      | 说明            |
 | ------------- | ------------- | --------------- |
 | `coordinates` | array<number> | 地图坐标 [x, y] |
 
-##### 返回值 `array.<number>`
+返回值 `array.<number>`
 
 转换后的像素偏移
 
-##### 示例
+示例
 
 ```typescript
 ...
@@ -2296,19 +2296,19 @@ const pixel = axMap.project([0, 0]);
 ...
 ```
 
-#### `destroy() -> {void}`
+`destroy() -> {void}`
 
 销毁地图对象
 
-##### 参数
+参数
 
 无
 
-##### 返回值
+返回值
 
 无
 
-##### 示例
+示例
 
 ```typescript
 ...
@@ -2319,23 +2319,23 @@ axMap.destroy();
 ## 数据统计
 ### 总统计数据
 
-#### `getStatisticsTotal() -> {Promise<any>}`
+`getStatisticsTotal() -> {Promise<any>}`
 
 总统计数据
 
-##### 参数
+参数
 
 | 名称         | 类型   | 说明               |
 | ------------ | ------ | ------------------ |
 | `statisticsTotal` | [StatisticsTotal](#/Define-StatisticsTotal) |  |
 
-##### 返回值 `Promise.<any>`
+返回值 `Promise.<any>`
 
 | 名称      | 类型 | 说明     |
 | --------- | ---- | -------- |
 | `result` | any  | 统计信息 |
 
-##### 示例
+示例
 
 ```typescript
 ...
@@ -2345,23 +2345,23 @@ console.log(result)
 ```
 ### 单任务统计
 
-#### `getSingleTaskStatistics() -> {Promise<any>}`
+`getSingleTaskStatistics() -> {Promise<any>}`
 
 单任务统计
 
-##### 参数
+参数
 
 | 名称         | 类型   | 说明               |
 | ------------ | ------ | ------------------ |
 | `singleTaskStatistics` | [SingleTaskStatistics](#/Define-SingleTaskStatistics) |  |
 
-##### 返回值 `Promise.<any>`
+返回值 `Promise.<any>`
 
 | 名称      | 类型 | 说明     |
 | --------- | ---- | -------- |
 | `result` | any  | 统计信息 |
 
-##### 示例
+示例
 
 ```typescript
 ...
@@ -2371,23 +2371,23 @@ console.log(result)
 ```
 ### 任务统计
 
-#### `getTaskStatistics() -> {Promise<any>}`
+`getTaskStatistics() -> {Promise<any>}`
 
 任务统计
 
-##### 参数
+参数
 
 | 名称         | 类型   | 说明               |
 | ------------ | ------ | ------------------ |
 | `taskStatistics` | [TaskStatistics](#/Define-TaskStatistics) |  |
 
-##### 返回值 `Promise.<any>`
+返回值 `Promise.<any>`
 
 | 名称      | 类型 | 说明     |
 | --------- | ---- | -------- |
 | `result` | any  | 统计信息 |
 
-##### 示例
+示例
 
 ```typescript
 ...
@@ -2402,7 +2402,7 @@ console.log(result)
 
 任务动作类型
 
-#### 枚举
+枚举
 
 | 值                         | 说明                                                     |
 | -------------------------- | -------------------------------------------------------- |
@@ -2419,11 +2419,11 @@ console.log(result)
 
 ### ActionData
 
-#### ActionData - PlayAudio
+ActionData - PlayAudio
 
 播放音频动作参数
 
-##### 属性
+属性
 
 | 名称       | 数据类型 | 说明                                                         |
 | ---------- | -------- | ------------------------------------------------------------ |
@@ -2436,7 +2436,7 @@ console.log(result)
 | `duration` | number   | 可选；总播放时长；单位：秒<br/>如果同时设置了 `num` 参数则以 `num` 参数设置为准 |
 | `channel`  | number   | 播放声道；<br/>1 - 普通音乐<br/>2 - 背景音乐<br/>底盘不支持多声道播放 |
 
-##### 示例
+示例
 
 ```typescript
 {
@@ -2451,18 +2451,18 @@ console.log(result)
   }
 }
 ```
-#### ActionData - StopAudio
+ActionData - StopAudio
 
 停止播放音频动作参数
 
-##### 属性
+属性
 
 | 名称      | 数据类型 | 说明                                                         |
 | --------- | -------- | ------------------------------------------------------------ |
 | `mode`    | number   | 执行模式；<br/>1 - 上位机执行<br/>2 - 底盘执行               |
 | `channel` | number   | 播放声道；<br/>1 - 普通音乐<br/>2 - 背景音乐<br/>底盘不支持多声道播放 |
 
-##### 示例
+示例
 
 ```typescript
 {
@@ -2473,18 +2473,18 @@ console.log(result)
   }
 }
 ```
-#### ActionData - OpenDoor
+ActionData - OpenDoor
 
 打开箱门动作参数
 
-##### 属性
+属性
 
 | 名称      | 数据类型 | 说明                                           |
 | --------- | -------- | ---------------------------------------------- |
 | `mode`    | number   | 执行模式；<br/>1 - 上位机执行<br/>2 - 底盘执行 |
 | `doorIds` | number[] | 舱门编号；顺序从上到下从左到右依次为1,2,3,4    |
 
-##### 示例
+示例
 
 ```typescript
 {
@@ -2495,18 +2495,18 @@ console.log(result)
   }
 }
 ```
-#### ActionData - CloseDoor
+ActionData - CloseDoor
 
 关闭箱门动作参数
 
-##### 属性
+属性
 
 | 名称      | 数据类型 | 说明                                           |
 | --------- | -------- | ---------------------------------------------- |
 | `mode`    | number   | 执行模式；<br/>1 - 上位机执行<br/>2 - 底盘执行 |
 | `doorIds` | number[] | 舱门编号；顺序从上到下从左到右依次为1,2,3,4    |
 
-##### 示例
+示例
 
 ```typescript
 {
@@ -2517,17 +2517,17 @@ console.log(result)
   }
 }
 ```
-#### ActionData - Pause
+ActionData - Pause
 
 暂停动作参数
 
-##### 属性
+属性
 
 | 名称        | 数据类型 | 说明                               |
 | ----------- | -------- | ---------------------------------- |
 | `pauseTime` | number   | 暂停时间，单位：秒<br/>0表示不暂停 |
 
-##### 示例
+示例
 
 ```typescript
 {
@@ -2537,17 +2537,17 @@ console.log(result)
   }
 }
 ```
-#### ActionData - GearOperation
+ActionData - GearOperation
 
 喷雾器操作动作参数
 
-##### 属性
+属性
 
 | 名称      | 数据类型 | 说明                                               |
 | --------- | -------- | -------------------------------------------------- |
 | `subType` | number   | 喷雾动作参数；<br/>0:关喷雾，1-5 设置档位,打开喷雾 |
 
-##### 示例
+示例
 
 ```typescript
 {
@@ -2557,11 +2557,11 @@ console.log(result)
   }
 }
 ```
-#### ActionData - OpenLight
+ActionData - OpenLight
 
 打开灯带动作参数动作参数
 
-##### 属性
+属性
 
 | 名称     | 数据类型                          | 说明                                           |
 | -------- | --------------------------------- | ---------------------------------------------- |
@@ -2569,7 +2569,7 @@ console.log(result)
 | `color`  | [LightColor](#/Define-LightColor) | 灯带颜色                                       |
 | `indexs` | [LightIndex](#/Define-LightIndex) | 可选；分段显示，目前最多支持分4段              |
 
-##### 示例
+示例
 
 ```typescript
 {
@@ -2586,18 +2586,18 @@ console.log(result)
   }
 }
 ```
-#### ActionData - CloseLight
+ActionData - CloseLight
 
 关闭灯带动作参数
 
-##### 属性
+属性
 
 | 名称     | 数据类型                          | 说明                                           |
 | -------- | --------------------------------- | ---------------------------------------------- |
 | `mode`   | number                            | 执行模式；<br/>1 - 上位机执行<br/>2 - 底盘执行 |
 | `indexs` | [LightIndex](#/Define-LightIndex) | 可选；分段显示，目前最多支持分4段              |
 
-##### 示例
+示例
 
 ```typescript
 {
@@ -2613,17 +2613,17 @@ console.log(result)
   }
 }
 ```
-#### ActionData - TaskStart
+ActionData - TaskStart
 
 开始任务动作参数
 
-##### 属性
+属性
 
 | 名称     | 数据类型 | 说明     |
 | -------- | -------- | -------- |
 | `taskId` | string   | 任务标识 |
 
-##### 示例
+示例
 
 ```typescript
 {
@@ -2633,17 +2633,17 @@ console.log(result)
   }
 }
 ```
-#### ActionData - TaskEnd
+ActionData - TaskEnd
 
 任务结束动作参数
 
-##### 属性
+属性
 
 | 名称     | 数据类型 | 说明     |
 | -------- | -------- | -------- |
 | `taskId` | string   | 任务标识 |
 
-##### 示例
+示例
 
 ```typescript
 {
@@ -2659,7 +2659,7 @@ console.log(result)
 
 任务节点动作信息
 
-#### 属性
+属性
 
 | 名称   | 数据类型                          | 说明     |
 | ------ | --------------------------------- | -------- |
@@ -2670,7 +2670,7 @@ console.log(result)
 
 机器人急停方式
 
-#### 枚举
+枚举
 
 | 值                    | 说明               |
 | --------------------- | ------------------ |
@@ -2681,7 +2681,7 @@ console.log(result)
 
 灯带控制
 
-#### 属性
+属性
 
 | 名称     | 数据类型                            | 说明                         |
 | -------- | ----------------------------------- | ---------------------------- |
@@ -2693,7 +2693,7 @@ console.log(result)
 
 灯带颜色
 
-#### 枚举
+枚举
 
 | 值                  | 说明 |
 | ------------------- | ---- |
@@ -2706,7 +2706,7 @@ console.log(result)
 
 分段灯带
 
-#### 属性
+属性
 
 | 名称    | 数据类型 | 说明         |
 | ------- | -------- | ------------ |
@@ -2717,13 +2717,13 @@ console.log(result)
 
 地图位姿
 
-#### 属性
+属性
 
 | 名称     | 数据类型 | 说明         |
 | -------- | -------- | ------------ |
 | `areaId` | string   | 地图区域标识 |
 
-#### 继承自
+继承自
 
 [Pose](#Define-Pose)
 
@@ -2731,7 +2731,7 @@ console.log(result)
 
 机器人运动类型
 
-#### 枚举
+枚举
 
 | 值                     | 说明                     |
 | ---------------------- | ------------------------ |
@@ -2747,7 +2747,7 @@ console.log(result)
 
 机器人状态订阅回调
 
-#### 属性
+属性
 
 | 名称            | 数据类型 | 说明               |
 | --------------- | -------- | ------------------ |
@@ -2757,7 +2757,7 @@ console.log(result)
 
 任务状态订阅回调
 
-#### 属性
+属性
 
 | 名称            | 数据类型 | 说明             |
 | --------------- | -------- | ---------------- |
@@ -2801,7 +2801,7 @@ console.log(result)
 
 位姿
 
-#### 属性
+属性
 
 | 名称    | 数据类型 | 说明              |
 | ------- | -------- | ----------------- |
@@ -2814,7 +2814,7 @@ console.log(result)
 
 分页请求参数
 
-#### 属性
+属性
 
 | 名称       | 数据类型 | 说明       |
 | ---------- | -------- | ---------- |
@@ -2825,7 +2825,7 @@ console.log(result)
 
 请求参数
 
-#### 属性
+属性
 
 | 名称         | 数据类型                            | 说明                                               |
 | ------------ | ----------------------------------- | -------------------------------------------------- |
@@ -2840,7 +2840,7 @@ console.log(result)
 
 任务信息
 
-#### 属性
+属性
 
 | 名称       | 数据类型                          | 说明                                                         |
 | ---------- | --------------------------------- | ------------------------------------------------------------ |
@@ -2857,7 +2857,7 @@ console.log(result)
 
 任务节点信息
 
-#### 属性
+属性
 
 | 名称         | 数据类型                         | 说明                         |
 | ------------ | -------------------------------- | ---------------------------- |
@@ -2869,7 +2869,7 @@ console.log(result)
 | `ext`      | object                           | 可选；任务节点自定义扩展信息 |
 | `stepActs` | [BaseAction](#/Define-BaseAction)[] | 可选；任务节点动作列表       |
 
-#### 示例
+示例
 
 ```json
 {
@@ -2987,7 +2987,7 @@ console.log(result)
 
 总统计数据信息
 
-#### 属性
+属性
 
 | 名称        | 数据类型 | 说明                                                                                                                             |
 | ----------- | -------- | -------------------------------------------------------------------------------------------------------------------------------- |
@@ -2997,7 +2997,7 @@ console.log(result)
 | `deviceIds` | string[] | 非必填, 机器人 sn 集合                                                                                                           |
 | `dataItems` | string[] | 所需数据项, <br/>mileage - 总里程<br/>duration - 总时长<br/>taskMileage - 任务里程<br/> taskDuration - 任务时长<br/>chargingCount -  充电次数<br/> errCount - 底盘 error 次数<br/>locerrCount - 定位丢失次数<br/>warnCount - 警告次数<br/>dryBurnCount - 干烧次数<br/>obstructCount - 遇障次数<br/>taskCancelCount - 任务取消次数<br/>taskCount - 任务次数<br/>taskFinishCount - 任务完成次数<br/>taskPauseCount - 任务暂停次数<br/>disinfectCount - 消杀次数<br/>onSprayCount - 打开喷雾次数<br/>sprayMileage - 喷雾里程<br/>remoteCount - 远控次数<br/>low10BatCount - 电量低于 10%次数<br/>low20BatCount - 电量低于 20%次数<br/>emergencyCount - 急停次数<br/>gohomeCount - 回桩次数<br/>manualCount - 手动次数<br/>dispatchCount - 调度次数<br/>modspeedCount - 修改速度次数 |
 
-#### 示例
+示例
 
 ```json
 {
@@ -3011,14 +3011,14 @@ console.log(result)
 
 单任务统计信息
 
-#### 属性
+属性
 
 | 名称     | 数据类型 | 说明                                                                                                                                                                                                             |
 | -------- | -------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `taskId` | string   | 任务 id                                                                                                                                                                                                          |
 | `fields` | string[] | 所需数据项<br/>mileage - 里程<br/>cStartTime - 起始时间<br/>cEndTime - 结束时间<br/>disinfect - 消杀详情<br/>taskFinishCount - 任务完成次数<br/>taskPauseCount - 任务暂停次数<br/>taskCancelCount - 任务取消次数 |
 
-#### 示例
+示例
 
 ```json
 {
@@ -3040,7 +3040,7 @@ console.log(result)
 
 任务统计信息
 
-#### 属性
+属性
 
 | 名称        | 数据类型 | 说明                                                        |
 | ----------- | -------- | ----------------------------------------------------------- |
@@ -3048,7 +3048,7 @@ console.log(result)
 | `endTime`   | number   | 结束数据,单位：毫秒,以当天的 11:59:59 结束                  |
 | `type`      | number   | 任务类型<br/>0 - 消杀<br/>1 - 回桩<br/>2 - 配送<br/>3 - 召唤<br/>默认-1 全部       |
 
-#### 示例
+示例
 
 ```json
 {
