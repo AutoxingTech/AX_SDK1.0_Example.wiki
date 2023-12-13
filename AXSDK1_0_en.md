@@ -2398,15 +2398,15 @@ Enumeration
 | Value                     | Description                                           |
 | ------------------------- | ------------------------------------------------------|
 | `ActionType.None`         | None                                                  |
-| `ActionType.PlayAudio`    | Play audio<br/>[Parameters](#/Define-ActionData-PlayAudio)       |
-| `ActionType.OpenDoor`     | Open the door<br/>[Parameters](#/Define-ActionData-OpenDoor)      |
-| `ActionType.Pause`        | Pause the action<br/>[Parameters](#/Define-ActionData-Pause)      |
-| `ActionType.GearOperation`| Gear operation<br/>[Parameters](#/Define-ActionData-GearOperation) |
-| `ActionType.StopAudio`    | Stop playing audio<br/>[Parameters](#/Define-ActionData-StopAudio) |
-| `ActionType.OpenLight`    | Turn on the lights<br/>[Parameters](#/Define-ActionData-OpenLight) |
-| `ActionType.CloseLight`   | Turn off the lights<br/>[Parameters](#/Define-ActionData-CloseLight)|
-| `ActionType.TaskStart`    | Start the task<br/>[Parameters](#/Define-ActionData-TaskStart)     |
-| `ActionType.TaskEnd`      | End the task<br/>[Parameters](#/Define-ActionData-TaskEnd)         |
+| `ActionType.PlayAudio`    | Play audio<br/>[Parameters](#actiondata---playaudio)       |
+| `ActionType.OpenDoor`     | Open the door<br/>[Parameters](#actiondata---opendoor)      |
+| `ActionType.Pause`        | Pause the action<br/>[Parameters](#actiondata---pause)      |
+| `ActionType.GearOperation`| Gear operation<br/>[Parameters](#actiondata---gearoperation) |
+| `ActionType.StopAudio`    | Stop playing audio<br/>[Parameters](#actiondata---stopaudio) |
+| `ActionType.OpenLight`    | Turn on the lights<br/>[Parameters](#actiondata---openlight) |
+| `ActionType.CloseLight`   | Turn off the lights<br/>[Parameters](#actiondata---closelight)|
+| `ActionType.TaskStart`    | Start the task<br/>[Parameters](#actiondata---taskstart)     |
+| `ActionType.TaskEnd`      | End the task<br/>[Parameters](#actiondata---taskend)         |
 ### ActionData
 
 #### ActionData - PlayAudio
