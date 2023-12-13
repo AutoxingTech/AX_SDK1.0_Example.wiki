@@ -307,7 +307,7 @@ Parameters
 | Name              | Data Type | Description                 | Remarks                                                                                          |
 | ----------------- | --------- | --------------------------- | ----------------------------------------------------------------------------------------------- |
 | `containerId`     | string    | HTML tag ID of the map container |                                                                                                 |
-| `backgroundColor` | string    | Optional; background color of the map   |                                                                                                 |
+| `backgroundColor` | string    | Optional; background color of the map   |  "#eeeeee"                                                                                               |
 | `glyphs`          | string    | Optional; font library for the map   | 1: For web platforms, you can use http, https, or relative paths <br/>2: For non-web platforms, you must use http or https |
 
 Return Value `Promise.<AXMap>`
