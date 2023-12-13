@@ -357,7 +357,7 @@ Parameters
 
 | Name             | Data type                  | Description            | Remarks                                                                    |
 | ---------------- | -------------------------- | ---------------------- | -------------------------------------------------------------------------- |
-| `mapPose`        | [MapPose](#/Define-MapPose) | Pose                   |                                                                           |
+| `mapPose`        | [MapPose](#mappose) | Pose                   |                                                                           |
 | `isChargingPose` | boolean                    | Optional; If it's a charging dock pose | **Default is a charging dock pose** <br> **`false`: The current robot pose, `true`: Charging dock pose** |
 
 Return Value `Promise.<boolean>`
@@ -434,7 +434,7 @@ Parameters
 
 | Name  | Data Type                             | Description     |
 | ----- | ------------------------------------- | -------- |
-| `req` | [RequestParam](#/Define-RequestParam) | Request parameters |
+| `req` | [RequestParam](#requestparam) | Request parameters |
 
 Return value `Promise.<any>`
 
@@ -697,7 +697,7 @@ Parameters
 
 | Name   | Data type                         | Description     |
 | ------ | --------------------------------- | --------------- |
-| `type` | [MotionType](#/Define-MotionType) | The type of motion |
+| `type` | [MotionType](#motiontype) | The type of motion |
 
 Return value
 
@@ -744,7 +744,7 @@ Parameters
 
 | Name   | Data Type                               | Description   |
 | ------ | --------------------------------------- | ------------- |
-| `type` | [EmergencyType](#/Define-EmergencyType) | The emergency stop method. |
+| `type` | [EmergencyType](#emergencytype) | The emergency stop method. |
 
 Return Value
 
@@ -769,7 +769,7 @@ Parameters
 
 | Name    | Data Type             | Description |
 | ------- | --------------------- | ----------- |
-| `pose`  | [Pose](#/Define-Pose) | Pose        |
+| `pose`  | [Pose](#pose) | Pose        |
 
 Return Value
 
@@ -796,7 +796,7 @@ Parameters
 
 | Name   | Data Type             | Description |
 | ------ | --------------------- | ----------- |
-| `pose` | [Pose](#/Define-Pose) | Pose        |
+| `pose` | [Pose](#pose) | Pose        |
 
 Return Value `Promise.<boolean>`
 
@@ -826,7 +826,7 @@ Parameters
 
 | Name      | Data Type                                  | Description           |
 | --------- | ------------------------------------------| ----------------------|
-| `listener`| [OnRobotListner](#/Define-OnRobotListener)| Callback function for subscribing to real-time robot status. |
+| `listener`| [OnRobotListner](#onrobotlistener)| Callback function for subscribing to real-time robot status. |
 
 Return value
 
@@ -991,7 +991,7 @@ Parameters
 
 | Name       | Type                     | Description    |
 | ---------- | ------------------------ | -------------- |
-| `playAudio` | [PlayAudio](#/Define-PlayAudio) | Audio playback |
+| `playAudio` | [PlayAudio](#playaudio) | Audio playback |
 
 Return value `Promise.<boolean>`
 
@@ -1117,7 +1117,7 @@ Parameters
 
 | Name         | Type                              | Description       |
 | ------------ | --------------------------------- | ----------------- |
-| `serverInfo` | [ServerInfo](#/Define-ServerInfo) | Server information |
+| `serverInfo` | [ServerInfo](#serverinfo) | Server information |
 
 Return Value `Promise.<boolean>`
 
@@ -1335,7 +1335,7 @@ Parameters
 
 | Name       | Type                            | Description |
 | ---------- | ------------------------------- | ----------- |
-| `lightBelt` | [LightBelt](#/Define-LightBelt) | Gear        |
+| `lightBelt` | [LightBelt](#lightbelt) | Gear        |
 
 Return value `Promise.<boolean>`
 
@@ -1369,7 +1369,7 @@ Parameters
 
 | Name       | Type                            | Description |
 | ---------- | ------------------------------- | ----------- |
-| `lightBelt` | [LightBelt](#/Define-LightBelt) | Gear        |
+| `lightBelt` | [LightBelt](#lightbelt) | Gear        |
 
 Return value `Promise.<boolean>`
 
@@ -1406,7 +1406,7 @@ Parameters
 
 | Name       | Type                                      | Description |
 | ---------- | ----------------------------------------- | ----------- |
-| `listener` | [OnTaskListener](#/Define-OnTaskListener) | Task state callback |
+| `listener` | [OnTaskListener](#ontasklistener) | Task state callback |
 
 Return value `void`
 
@@ -1434,7 +1434,7 @@ Parameters
 
 | Name   | Type                          | Description |
 | ------ | ----------------------------- | ----------- |
-| `task` | [TaskInfo](#/Define-TaskInfo) | Task information |
+| `task` | [TaskInfo](#taskinfo) | Task information |
 
 Return value `Promise.<boolean>`
 
@@ -1665,7 +1665,7 @@ Parameters
 
 | Name        | Type                             | Description          |
 | ------------| -------------------------------- | -------------------- |
-| `cruiseInfo` | [CruiseInfo](#/Define-CruiseInfo) | Information of the cruise route |
+| `cruiseInfo` | [CruiseInfo](#cruiseinfo) | Information of the cruise route |
 
 Return value `Promise.<boolean>`
 
@@ -2319,7 +2319,7 @@ Parameters
 
 | Name        | Type   | Description       |
 | ----------- | ------ | ----------------- |
-| `statisticsTotal` | [StatisticsTotal](#/Define-StatisticsTotal) |  |
+| `statisticsTotal` | [StatisticsTotal](#statisticstotal) |  |
 
 Returns `Promise.<any>`
 
@@ -2345,7 +2345,7 @@ Parameters
 
 | Name        | Type                                | Description       |
 | ----------- | ----------------------------------- | ----------------- |
-| `singleTaskStatistics` | [SingleTaskStatistics](#/Define-SingleTaskStatistics) |  |
+| `singleTaskStatistics` | [SingleTaskStatistics](#singletaskstatistics) |  |
 
 Return Type `Promise.<any>`
 
@@ -2371,7 +2371,7 @@ Parameters
 
 | Name           | Type                                | Description       |
 | -------------- | ----------------------------------- | ----------------- |
-| `taskStatistics` | [TaskStatistics](#/Define-TaskStatistics) | The task statistics |
+| `taskStatistics` | [TaskStatistics](#taskstatistics) | The task statistics |
 
 Return value `Promise.<any>`
 
@@ -2409,7 +2409,7 @@ Enumeration
 | `ActionType.TaskEnd`      | End the task<br/>[Parameters](#/Define-ActionData-TaskEnd)         |
 ### ActionData
 
-ActionData - PlayAudio
+#### ActionData - PlayAudio
 
 Play audio action parameters
 
@@ -2441,7 +2441,7 @@ Example
   }
 }
 ```
-ActionData - StopAudio
+#### ActionData - StopAudio
 
 Stop playing audio action parameters
 
@@ -2463,7 +2463,7 @@ Example
   }
 }
 ```
-ActionData - OpenDoor
+#### ActionData - OpenDoor
 
 Open door action parameters
 
@@ -2485,7 +2485,7 @@ Example
   }
 }
 ```
-ActionData - CloseDoor
+#### ActionData - CloseDoor
 
 Close door action parameters
 
@@ -2507,7 +2507,7 @@ Example
   }
 }
 ```
-ActionData - Pause
+#### ActionData - Pause
 
 Pause action parameters
 
@@ -2527,7 +2527,7 @@ Example
   }
 }
 ```
-ActionData - GearOperation
+#### ActionData - GearOperation
 
 Sprayer operation action parameters
 
@@ -2547,7 +2547,7 @@ Example
   }
 }
 ```
-ActionData - OpenLight
+#### ActionData - OpenLight
 
 Open light strip action parameters
 
@@ -2556,8 +2556,8 @@ Properties
 | Name     | Data Type                          | Description                                    |
 | -------- | ---------------------------------- | ---------------------------------------------- |
 | `mode`   | number                             | Execution mode; 1 - Execute on the computer<br/>2 - Execute on the chassis |
-| `color`  | [LightColor](#/Define-LightColor)  | Light strip color                               |
-| `indexs` | [LightIndex](#/Define-LightIndex)  | Optional; segmented display, up to 4 segments   |
+| `color`  | [LightColor](#lightcolor)  | Light strip color                               |
+| `indexs` | [LightIndex](#lightindex)  | Optional; segmented display, up to 4 segments   |
 
 Example
 
@@ -2576,7 +2576,7 @@ Example
   }
 }
 ```
-ActionData - CloseLight
+#### ActionData - CloseLight
 
 Close light strip action parameters
 
@@ -2585,7 +2585,7 @@ Properties
 | Name     | Data Type                          | Description                                    |
 | -------- | ---------------------------------- | ---------------------------------------------- |
 | `mode`   | number                             | Execution mode; 1 - Execute on the computer<br/>2 - Execute on the chassis |
-| `indexs` | [LightIndex](#/Define-LightIndex)  | Optional; segmented display, up to 4 segments   |
+| `indexs` | [LightIndex](#lightindex)  | Optional; segmented display, up to 4 segments   |
 
 Example
 
@@ -2603,7 +2603,7 @@ Example
   }
 }
 ```
-ActionData - TaskStart
+#### ActionData - TaskStart
 
 Start task action parameters
 
@@ -2623,7 +2623,7 @@ Example
   }
 }
 ```
-ActionData - TaskEnd
+#### ActionData - TaskEnd
 
 Task end action parameters
 
@@ -2651,7 +2651,7 @@ Properties
 
 | Name    | Data Type                         | Description |
 | ------- | --------------------------------- | ----------- |
-| `type`  | [ActionType](#/Define-ActionType) | Action type |
+| `type`  | [ActionType](#actiontype) | Action type |
 | `data`  | object                            | Action parameters |
 ### EmergencyType
 
@@ -2672,8 +2672,8 @@ Properties
 | Name      | Data Type                            | Description                              |
 | --------- | ------------------------------------ | ---------------------------------------- |
 | `mode`    | number                               | Execution mode, 1-PC, 2-chassis           |
-| `color`   | [LightColor](###LightColor)          | Light strip color, see LightColor         |
-| `indexs`  | [LightIndex](#/Define-LightIndex)[]   | Array of segmented light strips           |
+| `color`   | [LightColor](#lightcolor)          | Light strip color, see LightColor         |
+| `indexs`  | [LightIndex](#lightindex)[]   | Array of segmented light strips           |
 ### LightColor
 
 Light strip color.
@@ -2708,7 +2708,7 @@ Properties
 
 Inherits from
 
-[Pose](#Define-Pose)
+[Pose](#pose)
 ### MotionType
 
 Robot motion type
@@ -2808,8 +2808,8 @@ Properties
 | `robotId`  | string                               | Robot identifier                                     |
 | `businessId` | string                               | Optional; Business identifier                        |
 | `areaId`   | string                               | Optional; Map area identifier                        |
-| `type`     | number                               | Optional; POI type; reference:[POI Type](#/Define-PoiType) |
-| `page`     | [RequestPage](#/Define-RequestPage)   | Optional; Result pagination parameters               |
+| `type`     | number                               | Optional; POI type; reference:[POI Type](#poi-types) |
+| `page`     | [RequestPage](#requestpage)   | Optional; Result pagination parameters               |
 | `properties` | object                              | Optional; POI filtering properties                   |
 ### TaskInfo
 
@@ -2824,9 +2824,9 @@ Properties
 | `runNum`   | number                         | Number of times the task has been executed<br/>Default is 1; 0 indicates infinite loop |
 | `taskType` | number                         | Type of the task<br/>0 - Disinfection and Killing<br/>1 - Return and Charging<br/>2 - Restaurant |
 | `runType`  | number                         | Type of execution<br/>0 - Scheduled disinfection<br/>1 - Ad hoc disinfection<br/>20 - Quick food delivery<br/>21 - Multiple location food delivery<br/>22 - Guiding<br/>23 - Cruising<br/>24 - Return<br/>25 - Charging point |
-| `curPt`    | [TaskPoint](#/Define-TaskPoint) | Current position of the robot                                |
-| `taskPts`  | [TaskPoint](#/Define-TaskPoint)[] | List of task points                                          |
-| `backPt`   | [TaskPoint](#/Define-TaskPoint) | Optional; the point to return to after the task is completed |
+| `curPt`    | [TaskPoint](#taskpoint) | Current position of the robot                                |
+| `taskPts`  | [TaskPoint](#taskpoint)[] | List of task points                                          |
+| `backPt`   | [TaskPoint](#taskpoint) | Optional; the point to return to after the task is completed |
 ### TaskPoint
 
 Task node information
@@ -2839,9 +2839,9 @@ Attributes
 | `x`        | number                           | x component of the coordinates of the task node          |
 | `y`        | number                           | y component of the coordinates of the task node          |
 | `yaw`      | number                           | Orientation of the task node; unit: degrees     |
-| `type`     | number                           | POI type; refer to [POI Type](#/Define-PoiType) |
+| `type`     | number                           | POI type; refer to [POI Type](#poi-types) |
 | `ext`      | object                           | Optional; custom extension information for the task node |
-| `stepActs` | [BaseAction](#/Define-BaseAction)[] | Optional; list of actions for the task node       |
+| `stepActs` | [BaseAction](#baseaction)[] | Optional; list of actions for the task node       |
 
 Example
 
@@ -3031,3 +3031,62 @@ Example
   "type": -1
 }
 ```
+
+
+### CruiseInfo
+
+#### Cruise Info
+
+###### Enum
+
+| Name         | Data Type   | Description |
+| ------------ | ----------- | ----------- |
+| `id`         | number      | cruise Id   |
+| `name`       | string      | cruise Name |
+| `businessId` | string      | business Id |
+| `sites`      | []CruisePoi | cruise poi  |
+| `remark`     | string      | remark      |
+
+
+#### CruisePoi - cruise poi
+
+##### Enum
+
+| Name      | Data Type | Description |
+| --------- | --------- | ----------- |
+| `poiId`   | string    | poi Id      |
+| `poiName` | string    | poi Name    |
+
+
+
+### ServerInfo
+
+Server Info
+
+#### Attributes
+
+| Name      | Data Type | Description                                                                                                          |
+| --------- | --------- | -------------------------------------------------------------------------------------------------------------------- |
+| `ip`      | string    | address                                                                                                              |
+| `type`    | number    | server type <br/> 0: privatization<br/>1: international version<br/>-1: close privatization or international version |
+| `offline` | number    | 0: not purely offline<br/> 1: purely offline                                                                         |
+
+
+### PlayAudio
+
+Play Audio
+
+#### Enum
+
+| Name       | Data Type | Description                                                             |
+| ---------- | --------- | ----------------------------------------------------------------------- |
+| `mode`     | number    | 1: Host computer processing, 2: Chassis processing                      |
+| `url`      | string    | audio address                                                           |
+| `audioId`  | string    | local audio resource ID                                                 |
+| `volume`   | number    | volume, value 0-100                                                     |
+| `interval` | number    | Circular broadcast interval, unit: second, -1 means broadcast only once |
+| `num`      | number    | Total Plays                                                             |
+| `duration` | number    | Total playing time, unit: second        
+
+
+
