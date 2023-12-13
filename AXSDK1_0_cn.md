@@ -1250,7 +1250,7 @@ console.log(mode);
 
 示例
 
-```javascript=1
+```javascript
 ...
 const success = await axRobot.openSprayer("<gear>");
 ...
@@ -1270,7 +1270,7 @@ const success = await axRobot.openSprayer("<gear>");
 
 示例
 
-```javascript=1
+```javascript
 ...
 const success = await axRobot.closeSprayer();
 ...
@@ -1299,7 +1299,7 @@ const success = await axRobot.closeSprayer();
 
 示例
 
-```javascript=1
+```javascript
 ...
 // 打开1号箱门
 const success = await axRobot.openBoxDoor([1], 1);
@@ -1328,7 +1328,7 @@ const success = await axRobot.openBoxDoor([1], 1);
 
 示例
 
-```javascript=1
+```javascript
 ...
 // 关闭2号箱门
 const success = await axRobot.closeBoxDoor([2], 1);
@@ -1357,7 +1357,7 @@ const success = await axRobot.closeBoxDoor([2], 1);
 
 示例
 
-```javascript=1
+```javascript
 ...
 let lightBelt = {
   mode: 1,
@@ -1389,7 +1389,7 @@ const success = await axRobot.openLightBelt(lightBelt);
 
 示例
 
-```javascript=1
+```javascript
 ...
 let lightBelt = {
 	mode: 1,
@@ -1421,7 +1421,7 @@ const success = await axRobot.closeLightBelt(lightBelt);
 
 示例
 
-```javascript=1
+```javascript
 ...
 axRobot.subscribeTaskState({
   onTaskChanged: (state: any) => {
@@ -1454,7 +1454,7 @@ axRobot.subscribeTaskState({
 
 示例
 
-```javascript=1
+```javascript
 ...
 let task = {
   name: "多点送餐",
@@ -1500,7 +1500,7 @@ const success = await axRobot.startTask(task);
 
 示例
 
-```javascript=1
+```javascript
 ...
 const success = await axRobot.pauseTask();
 ...
@@ -1522,7 +1522,7 @@ const success = await axRobot.pauseTask();
 
 示例
 
-```javascript=1
+```javascript
 ...
 const success = await axRobot.continueTask();
 ...
@@ -1544,7 +1544,7 @@ const success = await axRobot.continueTask();
 
 示例
 
-```javascript=1
+```javascript
 ...
 const success = await axRobot.cancelTask();
 ...
@@ -1587,7 +1587,7 @@ const success = await resumeTask();
 
 示例
 
-```javascript=1
+```javascript
 ...
 let task = await axRobot.getCurrentTask();
 console.log(task.isCancel); // 任务是否已取消
@@ -1628,7 +1628,7 @@ console.log(task.taskId); // 任务标识
 
 示例
 
-```javascript=1
+```javascript
 ...
 
 const success = await axRobot.updateTask("<taskId>", <pts>);
@@ -1657,7 +1657,7 @@ const success = await axRobot.updateTask("<taskId>", <pts>);
 
 示例
 
-```javascript=1
+```javascript
 ...
 const success = await axRobot.restartTask("<taskId>");
 ...
