@@ -3037,7 +3037,7 @@ Example
 
 #### Cruise Info
 
-###### Enum
+Enum
 
 | Name         | Data Type   | Description |
 | ------------ | ----------- | ----------- |
@@ -3050,7 +3050,7 @@ Example
 
 #### CruisePoi - cruise poi
 
-##### Enum
+Enum
 
 | Name      | Data Type | Description |
 | --------- | --------- | ----------- |
@@ -3063,7 +3063,7 @@ Example
 
 Server Info
 
-#### Attributes
+Attributes
 
 | Name      | Data Type | Description                                                                                                          |
 | --------- | --------- | -------------------------------------------------------------------------------------------------------------------- |
